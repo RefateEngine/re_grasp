@@ -1,0 +1,1 @@
+give @s stick[piercing_weapon={dismounts:false},consumable={consume_seconds:999999999},use_effects={speed_multiplier:1,can_sprint:true},attack_range={max_reach:0},enchantments={"re_grasp:":1},enchantment_glint_override=false,tooltip_display={hidden_components:["enchantments"]}]
