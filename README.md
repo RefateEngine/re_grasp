@@ -11,10 +11,12 @@
 ## 導入
 
 1. このフォルダをワールドの `datapacks/` に配置します。
-2. `/reload` を実行します（初回のみ `re_grasp:init` が自動で実行され、スコアボードが作成されます）。
+2. `/reload` を実行します（`re_grasp:load` が自動で実行され、スコアボードが作成されます）。
+
+アンインストールするときは `function re_grasp:uninstall` を実行してからデータパックを外してください。
 
 > [!NOTE]
-> ライブラリをアップデートした際は、`/function re_grasp:init` を手動で実行してください。
+> 旧バージョンからアップデートした際は、オブジェクト名が `re_grasp_rmbEnter` → `re_grasp.rmb.enter` のように変わっています。`function re_grasp:uninstall` は旧バージョンのオブジェクトも削除するので、一度実行してから `/reload` してください。
 
 ## 使い方
 
@@ -55,13 +57,13 @@ execute as @a run function re_grasp:track/
 
 | スコア | 内容 |
 | --- | --- |
-| `re_grasp_rmbEnter` | 右クリックを押した瞬間 |
-| `re_grasp_rmbOn` | 右クリックを押している間 |
-| `re_grasp_rmbExit` | 右クリックを離した瞬間 |
-| `re_grasp_lmbEnter` | 左クリックを押した瞬間 |
+| `re_grasp.rmb.enter` | 右クリックを押した瞬間 |
+| `re_grasp.rmb.on` | 右クリックを押している間 |
+| `re_grasp.rmb.exit` | 右クリックを離した瞬間 |
+| `re_grasp.lmb.enter` | 左クリックを押した瞬間 |
 
 ```mcfunction
-execute if score @s re_grasp_rmbEnter matches 1 run say 右クリックした！
+execute if score @s re_grasp.rmb.enter matches 1 run say 右クリックした！
 ```
 
 ## デバッグ
@@ -74,8 +76,9 @@ function re_grasp:show/log
 
 ## 制限事項
 
-- 左クリックの長押し（`lmbOn` / `lmbExit`）には未対応です。
-- `re_grasp_rmbRaw` / `re_grasp_lmbRaw` は内部処理用のスコアです。直接参照しないでください。
+- 検知は実際のクリックより 1tick 遅れます。クリックは進捗・エンチャントが検知して内部スコアに溜め、次の `re_grasp:track/` でスコアに反映するためです。
+- 左クリックの長押し（`lmb.on` / `lmb.exit`）には未対応です。
+- `re_grasp.rmb.raw` / `re_grasp.lmb.raw` は内部処理用のスコアです。直接参照しないでください。
 
 ## ライセンス
 
